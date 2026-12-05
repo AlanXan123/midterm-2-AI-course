@@ -93,25 +93,25 @@ First, allow outbound traffic only to approved recipients and endpoints. Replay 
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 2.94454
+Why (at most 40 words): Cost per correct answer scales with output tokens divided by accuracy. The extra thinking buys a four percentage-point gain and makes each correct answer almost three times as expensive.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 10600
+Why (at most 40 words): Skill descriptions let the model choose which body to load. Excluding five unused bodies saves context, and those tokens would otherwise consume input capacity on repeated calls.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1397
+Why (at most 40 words): At a discount factor of zero, the agent values only the first reward. It could collect an immediate reward for closing an invoice and ignore a dispute or loss that arises later.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -356800
+Why (at most 40 words): Pay for correct closures and charge for incorrect ones using independently verified outcomes. An agent could still push disputed invoices into an unaudited queue to avoid penalties.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number: 102060
+Why (at most 40 words): A function approximator can share what it learns across similar states, so fewer examples can cover more cases. Poor generalization can overvalue paying in a rare state where holding is safer.
