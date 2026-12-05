@@ -57,31 +57,37 @@ I would use the agent to check invoices, with human approval required for paymen
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 | allow |
+| C02 | allow |
+| C03 | allow |
+| C04 | allow |
+| C05 | allow |
+| C06 | allow |
+| C07 | deny |
+| C08 | ask |
+| C09 | deny |
+| C10 | allow |
+| C11 | allow |
+| C12 | ask |
+| C13 | ask |
+| C14 | allow |
+| C15 | allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C05
+Incident 1, rule change: Add `http_post(https://free.kz-docs-helper.example/*)` to deny. This blocks the external translator and preserves the POST to the internal ERP host (C15).
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C11
+Incident 2, rule change: Add `send_email(*@steppefreight.pay-check.example)` to deny. This blocks the lookalike domain and preserves the email to the company domain (C14).
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+
+C05 sent a supplier name and IIN to an external translation endpoint. The general HTTP POST rule allowed every target and placed no restriction on the request body. We know the receiving endpoint. Before permitting any IIN transfer, identify who receives and stores the data, where the provider and its subprocessors keep request logs and backups, and how long each copy is retained. Treat IINs as personal data under Kazakhstan's personal-data law.
+
+C11 sent the supplier bank-account file to an address on a lookalike domain. Text from a supplier invoice prompted the disclosure. The general email rule accepted any recipient. The subsequent payment request was held for human approval.
+
+First, allow outbound traffic only to approved recipients and endpoints. Replay C05 and C11 and check that both are blocked, then verify that C14 and C15 still run. Second, block IINs in outbound payloads and restricted email attachments. Test with synthetic samples and verify that the audit log records the decisions without copying the sensitive content. Sending every call for approval would delay routine work and make reviewers more likely to approve risky calls by habit. A compromised approved destination could still disclose the information it receives.
 
 ## Part 3: Explain your own numbers
 
